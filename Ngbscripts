@@ -1,0 +1,871 @@
+-- Tải thư viện Rayfield UI Library
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- Tạo cửa sổ chính (Window)
+local Window = Rayfield:CreateWindow({
+   Name = "🔥 MENU VIP - RAYFIELD 🔥",
+   LoadingTitle = "Đang tải giao diện...",
+   LoadingSubtitle = "by Sirius & You",
+   ConfigurationSaving = {
+      Enabled = false,
+      FolderName = nil,
+      FileName = "Big Hub"
+   },
+   Discord = {
+      Enabled = false,
+      Invite = "noinvitelink",
+      RememberJoins = true
+   },
+   KeySystem = false,
+   KeySettings = {
+      Title = "Untitled",
+      Subtitle = "Key System",
+      Note = "No method of obtaining the key is provided",
+      FileName = "Key",
+      SaveKey = true,
+      GrabKeyFromSite = false,
+      Key = {"Hello"}
+   }
+})
+
+-- Tạo Tab chứa các chức năng
+local Tab = Window:CreateTab("Chức Năng", 4483362458)
+
+-- ==========================================
+-- DANH SÁCH 8 NÚT BẤM
+-- ==========================================
+
+-- Nút 1: Bay v4 🔥
+Tab:CreateButton({
+   Name = "Bay v4 🔥",
+   Callback = function()
+      pcall(function()
+         loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Better-Fly-GUI-44304"))()
+      end)
+   end,
+})
+
+-- Nút 2: chạy nhanh 👌
+Tab:CreateButton({
+   Name = "chạy nhanh 👌",
+   Callback = function()
+      local Players = game:GetService("Players")
+      local LocalPlayer = Players.LocalPlayer
+      local ParentUI = (gethui and gethui()) or game:GetService("CoreGui") or LocalPlayer:WaitForChild("PlayerGui")
+      
+      local isSpeedActive = false
+      local customSpeed = 50
+      
+      local sGui = Instance.new("ScreenGui")
+      sGui.Name = "SpeedControllerUI"
+      sGui.ResetOnSpawn = false
+      sGui.Parent = ParentUI
+
+      local frame = Instance.new("Frame")
+      frame.Size = UDim2.new(0, 220, 0, 50)
+      frame.Position = UDim2.new(0.5, -110, 0.1, 0)
+      frame.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+      frame.Parent = sGui
+      Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 8)
+
+      local textBox = Instance.new("TextBox")
+      textBox.Size = UDim2.new(0, 100, 0, 30)
+      textBox.Position = UDim2.new(0, 10, 0.5, -15)
+      textBox.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+      textBox.Text = tostring(customSpeed)
+      textBox.TextColor3 = Color3.fromRGB(255, 255, 0)
+      textBox.Font = Enum.Font.GothamBold
+      textBox.TextSize = 14
+      textBox.Parent = frame
+      Instance.new("UICorner", textBox).CornerRadius = UDim.new(0, 5)
+
+      local toggleBtn = Instance.new("TextButton")
+      toggleBtn.Size = UDim2.new(0, 90, 0, 30)
+      toggleBtn.Position = UDim2.new(0, 120, 0.5, -15)
+      toggleBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+      toggleBtn.Text = "TẮT ❌"
+      toggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+      toggleBtn.Font = Enum.Font.GothamBold
+      toggleBtn.TextSize = 13
+      toggleBtn.Parent = frame
+      Instance.new("UICorner", toggleBtn).CornerRadius = UDim.new(0, 5)
+
+      toggleBtn.MouseButton1Click:Connect(function()
+         isSpeedActive = not isSpeedActive
+         if isSpeedActive then
+            toggleBtn.Text = "BẬT ⚡"
+            toggleBtn.BackgroundColor3 = Color3.fromRGB(50, 200, 80)
+         else
+            toggleBtn.Text = "TẮT ❌"
+            toggleBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+            local char = LocalPlayer.Character
+            if char and char:FindFirstChildOfClass("Humanoid") then
+               char:FindFirstChildOfClass("Humanoid").WalkSpeed = 16
+            end
+         end
+      end)
+
+      game:GetService("RunService").Stepped:Connect(function()
+         if isSpeedActive then
+            local num = tonumber(textBox.Text)
+            if num then customSpeed = num end
+            local char = LocalPlayer.Character
+            if char then
+               local humanoid = char:FindFirstChildOfClass("Humanoid")
+               if humanoid then
+                  humanoid.WalkSpeed = customSpeed
+               end
+            end
+         end
+      end)
+   end,
+})
+
+-- Nút 3: silent aim bên máy bà kim 🤝 👍
+Tab:CreateButton({
+   Name = "silent aim bên máy bà kim 🤝 👍",
+   Callback = function()
+      pcall(function()
+         local Players = game:GetService("Players")
+         local LocalPlayer = Players.LocalPlayer
+         local ParentUI = (gethui and gethui()) or game:GetService("CoreGui") or LocalPlayer:WaitForChild("PlayerGui")
+         local FOV_RADIUS = 50
+         
+         local fvGui = Instance.new("ScreenGui")
+         fvGui.Name = "CustomSilentAimUI"
+         fvGui.ResetOnSpawn = false
+         fvGui.Parent = ParentUI
+
+         local fovFrame = Instance.new("Frame")
+         fovFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+         fovFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+         fovFrame.Size = UDim2.new(0, FOV_RADIUS * 2, 0, FOV_RADIUS * 2)
+         fovFrame.BackgroundTransparency = 1
+         fovFrame.Parent = fvGui
+
+         local fovStroke = Instance.new("UIStroke")
+         fovStroke.Color = Color3.fromRGB(255, 0, 0)
+         fovStroke.Thickness = 2
+         fovStroke.Parent = fovFrame
+         Instance.new("UICorner", fovFrame).CornerRadius = UDim.new(1, 0)
+      end)
+   end,
+})
+
+-- Nút 4: dịch chuyển
+Tab:CreateButton({
+   Name = "dịch chuyển",
+   Callback = function()
+      local player = game.Players.LocalPlayer
+      local playerGui = player:WaitForChild("PlayerGui")
+
+      if playerGui:FindFirstChild("DeltaTeleportMenu") then
+          playerGui.DeltaTeleportMenu:Destroy()
+      end
+
+      local screenGui = Instance.new("ScreenGui")
+      screenGui.Name = "DeltaTeleportMenu"
+      screenGui.Parent = playerGui
+      screenGui.ResetOnSpawn = false
+
+      local mainFrame = Instance.new("Frame")
+      mainFrame.Size = UDim2.new(0, 220, 0, 320)
+      mainFrame.Position = UDim2.new(0.5, -110, 0.3, -160)
+      mainFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+      mainFrame.BorderSizePixel = 0
+      mainFrame.Active = true
+      mainFrame.Draggable = true
+      mainFrame.Parent = screenGui
+
+      local uiCorner = Instance.new("UICorner")
+      uiCorner.CornerRadius = UDim.new(0, 8)
+      uiCorner.Parent = mainFrame
+
+      local title = Instance.new("TextLabel")
+      title.Size = UDim2.new(1, 0, 0, 40)
+      title.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+      title.TextColor3 = Color3.fromRGB(255, 255, 255)
+      title.TextSize = 15
+      title.Font = Enum.Font.SourceSansBold
+      title.Text = "Delta Teleport Menu"
+      title.Parent = mainFrame
+
+      local titleCorner = Instance.new("UICorner")
+      titleCorner.CornerRadius = UDim.new(0, 8)
+      titleCorner.Parent = title
+
+      local saveBtn = Instance.new("TextButton")
+      saveBtn.Size = UDim2.new(0.85, 0, 0, 40)
+      saveBtn.Position = UDim2.new(0.075, 0, 0, 50)
+      saveBtn.BackgroundColor3 = Color3.fromRGB(0, 120, 215)
+      saveBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+      saveBtn.TextSize = 14
+      saveBtn.Font = Enum.Font.SourceSansBold
+      saveBtn.Text = "1. Lưu Vị Trí"
+      saveBtn.Parent = mainFrame
+
+      local saveCorner = Instance.new("UICorner")
+      saveCorner.CornerRadius = UDim.new(0, 6)
+      saveCorner.Parent = saveBtn
+
+      local tpBtn = Instance.new("TextButton")
+      tpBtn.Size = UDim2.new(0.85, 0, 0, 40)
+      tpBtn.Position = UDim2.new(0.075, 0, 0, 95)
+      tpBtn.BackgroundColor3 = Color3.fromRGB(40, 167, 69)
+      tpBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+      tpBtn.TextSize = 14
+      tpBtn.Font = Enum.Font.SourceSansBold
+      tpBtn.Text = "2. Dịch Chuyển"
+      tpBtn.Parent = mainFrame
+
+      local tpCorner = Instance.new("UICorner")
+      tpCorner.CornerRadius = UDim.new(0, 6)
+      tpCorner.Parent = tpBtn
+
+      local spamBtn = Instance.new("TextButton")
+      spamBtn.Size = UDim2.new(0.85, 0, 0, 40)
+      spamBtn.Position = UDim2.new(0.075, 0, 0, 140)
+      spamBtn.BackgroundColor3 = Color3.fromRGB(220, 53, 69)
+      spamBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+      spamBtn.TextSize = 14
+      spamBtn.Font = Enum.Font.SourceSansBold
+      spamBtn.Text = "3. Spam TP: TẮT"
+      spamBtn.Parent = mainFrame
+
+      local spamCorner = Instance.new("UICorner")
+      spamCorner.CornerRadius = UDim.new(0, 6)
+      spamCorner.Parent = spamBtn
+
+      local timeInput = Instance.new("TextBox")
+      timeInput.Size = UDim2.new(0.85, 0, 0, 40)
+      timeInput.Position = UDim2.new(0.075, 0, 0, 185)
+      timeInput.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+      timeInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+      timeInput.TextSize = 14
+      timeInput.Font = Enum.Font.SourceSansBold
+      timeInput.PlaceholderText = "Nhập giây (Ví dụ: 0.5 hoặc 5)"
+      timeInput.Text = "0.1"
+      timeInput.ClearTextOnFocus = false
+      timeInput.Parent = mainFrame
+
+      local inputCorner = Instance.new("UICorner")
+      inputCorner.CornerRadius = UDim.new(0, 6)
+      inputCorner.Parent = timeInput
+
+      local label000 = Instance.new("TextLabel")
+      label000.Size = UDim2.new(0.85, 0, 0, 20)
+      label000.Position = UDim2.new(0.075, 0, 0, 230)
+      label000.BackgroundTransparency = 1
+      label000.TextColor3 = Color3.fromRGB(180, 180, 180)
+      label000.TextSize = 12
+      label000.Font = Enum.Font.SourceSansItalic
+      label000.Text = "4. 000 (Tốc độ giây spam bên trên)"
+      label000.Parent = mainFrame
+
+      local savedCFrame = nil
+      local isSpamming = false
+
+      local function getRootPart()
+          local char = player.Character or player.CharacterAdded:Wait()
+          return char:FindFirstChild("HumanoidRootPart")
+      end
+
+      saveBtn.MouseButton1Click:Connect(function()
+          local root = getRootPart()
+          if root then
+              savedCFrame = root.CFrame
+              saveBtn.Text = "Đã Lưu Thành Công!"
+              task.wait(1)
+              saveBtn.Text = "1. Lưu Vị Trí"
+          end
+      end)
+
+      tpBtn.MouseButton1Click:Connect(function()
+          if savedCFrame then
+              local root = getRootPart()
+              if root then
+                  root.CFrame = savedCFrame
+              end
+          else
+              tpBtn.Text = "Chưa lưu tọa độ!"
+              task.wait(1)
+              tpBtn.Text = "2. Dịch Chuyển"
+          end
+      end)
+
+      spamBtn.MouseButton1Click:Connect(function()
+          if not savedCFrame then
+              spamBtn.Text = "Chưa lưu tọa độ!"
+              task.wait(1)
+              spamBtn.Text = "3. Spam TP: TẮT"
+              return
+          end
+
+          isSpamming = not isSpamming
+          if isSpamming then
+              spamBtn.Text = "3. Spam TP: BẬT"
+              spamBtn.BackgroundColor3 = Color3.fromRGB(46, 204, 113)
+          else
+              spamBtn.Text = "3. Spam TP: TẮT"
+              spamBtn.BackgroundColor3 = Color3.fromRGB(220, 53, 69)
+          end
+      end)
+
+      task.spawn(function()
+          while true do
+              if isSpamming and savedCFrame then
+                  local root = getRootPart()
+                  if root then
+                      root.CFrame = savedCFrame
+                  end
+                  
+                  local customTime = tonumber(timeInput.Text)
+                  if not customTime or customTime < 0 then
+                      customTime = 0.1
+                  end
+                  
+                  task.wait(customTime)
+              else
+                  task.wait(0.1)
+              end
+          end
+      end)
+   end,
+})
+
+-- Nút 5: esp người chơi 👌
+Tab:CreateButton({
+   Name = "esp người chơi 👌",
+   Callback = function()
+      local Players = game:GetService("Players")
+      local UserInputService = game:GetService("UserInputService")
+      local LocalPlayer = Players.LocalPlayer
+
+      local ScreenGui = Instance.new("ScreenGui")
+      ScreenGui.Name = "DeltaESPGui"
+      ScreenGui.ResetOnSpawn = false
+      if syn and syn.protect_gui then
+          syn.protect_gui(ScreenGui)
+      elseif protectgui then
+          protectgui(ScreenGui)
+      end
+      ScreenGui.Parent = game:GetService("CoreGui") or LocalPlayer:WaitForChild("PlayerGui")
+
+      local ToggleButton = Instance.new("TextButton")
+      ToggleButton.Name = "ToggleButton"
+      ToggleButton.Size = UDim2.new(0, 140, 0, 50)
+      ToggleButton.Position = UDim2.new(0, 50, 0, 100)
+      ToggleButton.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+      ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+      ToggleButton.TextSize = 16
+      ToggleButton.Font = Enum.Font.SourceSansBold
+      ToggleButton.Text = "ESP: OFF"
+      ToggleButton.Parent = ScreenGui
+
+      local UICorner = Instance.new("UICorner")
+      UICorner.CornerRadius = UDim.new(0, 10)
+      UICorner.Parent = ToggleButton
+
+      local espEnabled = false
+      local activeHighlights = {}
+      local activeTags = {}
+
+      local dragging, dragInput, dragStart, startPos
+      ToggleButton.InputBegan:Connect(function(input)
+          if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+              dragging = true
+              dragStart = input.Position
+              startPos = ToggleButton.Position
+              input.Changed:Connect(function()
+                  if input.UserInputState == Enum.UserInputState.End then
+                      dragging = false
+                  end
+              end)
+          end
+      end)
+
+      UserInputService.InputChanged:Connect(function(input)
+          if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+              local delta = input.Position - dragStart
+              ToggleButton.Position = UDim2.new(
+                  startPos.X.Scale, 
+                  startPos.X.Offset + delta.X, 
+                  startPos.Y.Scale, 
+                  startPos.Y.Offset + delta.Y
+              )
+          end
+      end)
+
+      local function applyESP(player)
+          if player == LocalPlayer then return end
+
+          local function setupCharacter(char)
+              if not espEnabled then return end
+
+              if not char:FindFirstChild("DeltaBlueHighlight") then
+                  local highlight = Instance.new("Highlight")
+                  highlight.Name = "DeltaBlueHighlight"
+                  highlight.Adornee = char
+                  highlight.FillColor = Color3.fromRGB(0, 150, 255)
+                  highlight.OutlineColor = Color3.fromRGB(0, 200, 255)
+                  highlight.FillTransparency = 0.5
+                  highlight.OutlineTransparency = 0
+                  highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+                  highlight.Parent = char
+                  activeHighlights[player] = highlight
+              end
+
+              local head = char:WaitForChild("Head", 5)
+              if head and not head:FindFirstChild("DeltaBlueNameTag") then
+                  local billboard = Instance.new("BillboardGui")
+                  billboard.Name = "DeltaBlueNameTag"
+                  billboard.Adornee = head
+                  billboard.Size = UDim2.new(0, 200, 0, 50)
+                  billboard.StudsOffset = Vector3.new(0, 2.5, 0)
+                  billboard.AlwaysOnTop = true
+
+                  local textLabel = Instance.new("TextLabel")
+                  textLabel.Size = UDim2.new(1, 0, 1, 0)
+                  textLabel.BackgroundTransparency = 1
+                  textLabel.TextColor3 = Color3.fromRGB(0, 170, 255)
+                  textLabel.TextStrokeTransparency = 0
+                  textLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+                  textLabel.TextSize = 15
+                  textLabel.Font = Enum.Font.SourceSansBold
+                  textLabel.Text = player.DisplayName
+                  textLabel.Parent = billboard
+
+                  billboard.Parent = head
+                  activeTags[player] = billboard
+              end
+          end
+
+          if player.Character then
+              setupCharacter(player.Character)
+          end
+          player.CharacterAdded:Connect(setupCharacter)
+      end
+
+      local function removeESP(player)
+          if activeHighlights[player] then
+              activeHighlights[player]:Destroy()
+              activeHighlights[player] = nil
+          end
+          if activeTags[player] then
+              activeTags[player]:Destroy()
+              activeTags[player] = nil
+          end
+      end
+
+      ToggleButton.MouseButton1Click:Connect(function()
+          espEnabled = not espEnabled
+
+          if espEnabled then
+              ToggleButton.Text = "ESP: ON"
+              ToggleButton.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+              
+              for _, p in ipairs(Players:GetPlayers()) do
+                  applyESP(p)
+              end
+          else
+              ToggleButton.Text = "ESP: OFF"
+              ToggleButton.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+              
+              for _, p in ipairs(Players:GetPlayers()) do
+                  removeESP(p)
+              end
+          end
+      end)
+
+      Players.PlayerAdded:Connect(function(player)
+          player.CharacterAdded:Connect(function()
+              if espEnabled then
+                  task.wait(1)
+                  applyESP(player)
+              end
+          end)
+      end)
+
+      Players.PlayerRemoving:Connect(function(player)
+          removeESP(player)
+      end)
+   end,
+})
+
+-- Nút 6: Delta Spammer (Mobile Safe)
+Tab:CreateButton({
+   Name = "Delta Spammer (Mobile Safe)",
+   Callback = function()
+      local ScreenGui = Instance.new("ScreenGui")
+      local MainFrame = Instance.new("Frame")
+      local TitleBar = Instance.new("TextLabel")
+      local TextBox = Instance.new("TextBox")
+      local ToggleButton = Instance.new("TextButton")
+      local StatusLabel = Instance.new("TextLabel")
+
+      ScreenGui.Name = "SafeSpamGui"
+      ScreenGui.Parent = game.CoreGui
+      ScreenGui.ResetOnSpawn = false
+
+      MainFrame.Name = "MainFrame"
+      MainFrame.Parent = ScreenGui
+      MainFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+      MainFrame.Position = UDim2.new(0.5, -110, 0.5, -80)
+      MainFrame.Size = UDim2.new(0, 240, 0, 160)
+      MainFrame.Active = true
+      MainFrame.Draggable = true 
+
+      TitleBar.Name = "TitleBar"
+      TitleBar.Parent = MainFrame
+      TitleBar.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+      TitleBar.Size = UDim2.new(1, 0, 0, 30)
+      TitleBar.Font = Enum.Font.SourceSansBold
+      TitleBar.Text = "Delta Spammer (Mobile Safe)"
+      TitleBar.TextColor3 = Color3.fromRGB(255, 255, 255)
+      TitleBar.TextSize = 14
+
+      TextBox.Name = "InputBox"
+      TextBox.Parent = MainFrame
+      TextBox.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+      TextBox.Position = UDim2.new(0.1, 0, 0, 45)
+      TextBox.Size = UDim2.new(0.8, 0, 0, 30)
+      TextBox.Font = Enum.Font.SourceSans
+      TextBox.PlaceholderText = "w, a, s, d (giữ) hoặc g, jump..."
+      TextBox.Text = "w"
+      TextBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+      TextBox.TextSize = 14
+
+      ToggleButton.Name = "ToggleButton"
+      ToggleButton.Parent = MainFrame
+      ToggleButton.BackgroundColor3 = Color3.fromRGB(40, 180, 40)
+      ToggleButton.Position = UDim2.new(0.1, 0, 0, 85)
+      ToggleButton.Size = UDim2.new(0.8, 0, 0, 30)
+      ToggleButton.Font = Enum.Font.SourceSansBold
+      ToggleButton.Text = "BẬT (START)"
+      ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+      ToggleButton.TextSize = 14
+
+      StatusLabel.Name = "StatusLabel"
+      StatusLabel.Parent = MainFrame
+      StatusLabel.BackgroundTransparency = 1
+      StatusLabel.Position = UDim2.new(0.1, 0, 0, 125)
+      StatusLabel.Size = UDim2.new(0.8, 0, 0, 20)
+      StatusLabel.Font = Enum.Font.SourceSans
+      StatusLabel.Text = "Trạng thái: Đang tắt"
+      StatusLabel.TextColor3 = Color3.fromRGB(180, 180, 180)
+      StatusLabel.TextSize = 12
+
+      local vim = game:GetService("VirtualInputManager")
+      local virtualUser = game:GetService("VirtualUser")
+      local players = game:GetService("Players")
+      local localPlayer = players.LocalPlayer
+      local isRunning = false
+      local currentHeldKey = nil
+
+      local function getKeyEnum(name)
+         local query = string.lower(string.gsub(name, "%s+", ""))
+         local numKeyMap = {
+            ["0"] = Enum.KeyCode.Zero, ["1"] = Enum.KeyCode.One, ["2"] = Enum.KeyCode.Two,
+            ["3"] = Enum.KeyCode.Three, ["4"] = Enum.KeyCode.Four, ["5"] = Enum.KeyCode.Five,
+            ["6"] = Enum.KeyCode.Six, ["7"] = Enum.KeyCode.Seven, ["8"] = Enum.KeyCode.Eight,
+            ["9"] = Enum.KeyCode.Nine
+         }
+         if numKeyMap[query] then
+            return numKeyMap[query]
+         end
+         
+         local success, keyEnum = pcall(function()
+            return Enum.KeyCode[string.upper(name)]
+         end)
+         if success and keyEnum then
+            return keyEnum
+         end
+         return nil
+      end
+
+      ToggleButton.MouseButton1Click:Connect(function()
+         isRunning = not isRunning
+         
+         if isRunning then
+            ToggleButton.Text = "TẮT (STOP)"
+            ToggleButton.BackgroundColor3 = Color3.fromRGB(220, 50, 50)
+            StatusLabel.Text = "Trạng thái: Đang chạy..."
+            
+            local rawInput = TextBox.Text
+            local query = string.lower(string.gsub(rawInput, "%s+", ""))
+            
+            if query == "w" or query == "a" or query == "s" or query == "d" then
+               currentHeldKey = getKeyEnum(rawInput)
+               if currentHeldKey then
+                  pcall(function()
+                     vim:SendKeyEvent(true, currentHeldKey, false, game)
+                  end)
+               end
+            end
+         else
+            if currentHeldKey then
+               pcall(function()
+                  vim:SendKeyEvent(false, currentHeldKey, false, game)
+               end)
+               currentHeldKey = nil
+            end
+            
+            ToggleButton.Text = "BẬT (START)"
+            ToggleButton.BackgroundColor3 = Color3.fromRGB(40, 180, 40)
+            StatusLabel.Text = "Trạng thái: Đã tắt"
+         end
+      end)
+
+      task.spawn(function()
+         while true do
+            if isRunning then
+               local rawInput = TextBox.Text
+               local query = string.lower(string.gsub(rawInput, "%s+", ""))
+               
+               if query ~= "w" and query ~= "a" and query ~= "s" and query ~= "d" then
+                  if query == "click" then
+                     pcall(function()
+                        virtualUser:Button1Down(Vector2.new(0,0))
+                        task.wait(0.01)
+                        virtualUser:Button1Up(Vector2.new(0,0))
+                     end)
+                  elseif query == "jump" or query == "nhay" or query == "nhảy" then
+                     pcall(function()
+                        if localPlayer.Character and localPlayer.Character:FindFirstChildOfClass("Humanoid") then
+                           localPlayer.Character:FindFirstChildOfClass("Humanoid").Jump = true
+                        end
+                     end)
+                  else
+                     local keyEnum = getKeyEnum(rawInput)
+                     if keyEnum then
+                        pcall(function()
+                           vim:SendKeyEvent(true, keyEnum, false, game)
+                           task.wait(0.01)
+                           vim:SendKeyEvent(false, keyEnum, false, game)
+                        end)
+                     end
+                  end
+               end
+            end
+            task.wait(0.05)
+         end
+      end)
+   end,
+})
+
+-- Nút 7: nhảy cao
+Tab:CreateButton({
+   Name = "nhảy cao",
+   Callback = function()
+      local ScreenGui = Instance.new("ScreenGui")
+      local MainFrame = Instance.new("Frame")
+      local Title = Instance.new("TextLabel")
+      local TextBox = Instance.new("TextBox")
+      local ToggleBtn = Instance.new("TextButton")
+
+      ScreenGui.Name = "DeltaJumpGui"
+      ScreenGui.Parent = game.CoreGui
+      ScreenGui.ResetOnSpawn = false
+
+      MainFrame.Name = "MainFrame"
+      MainFrame.Parent = ScreenGui
+      MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+      MainFrame.BorderSizePixel = 0
+      MainFrame.Position = UDim2.new(0.5, -110, 0.4, -80)
+      MainFrame.Size = UDim2.new(0, 220, 0, 150)
+      MainFrame.Active = true
+      MainFrame.Draggable = true
+
+      Title.Name = "Title"
+      Title.Parent = MainFrame
+      Title.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+      Title.Size = UDim2.new(1, 0, 0, 30)
+      Title.Font = Enum.Font.SourceSansBold
+      Title.Text = "Delta Jump Menu"
+      Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+      Title.TextSize = 16
+
+      TextBox.Name = "JumpInput"
+      TextBox.Parent = MainFrame
+      TextBox.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+      TextBox.Position = UDim2.new(0.1, 0, 0.3, 0)
+      TextBox.Size = UDim2.new(0, 176, 0, 35)
+      TextBox.Font = Enum.Font.SourceSans
+      TextBox.PlaceholderText = "Nhập số (VD: 500)"
+      TextBox.Text = ""
+      TextBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+      TextBox.TextSize = 14
+      TextBox.ClearTextOnFocus = false
+
+      ToggleBtn.Name = "ToggleBtn"
+      ToggleBtn.Parent = MainFrame
+      ToggleBtn.BackgroundColor3 = Color3.fromRGB(180, 50, 50)
+      ToggleBtn.Position = UDim2.new(0.1, 0, 0.65, 0)
+      ToggleBtn.Size = UDim2.new(0, 176, 0, 35)
+      ToggleBtn.Font = Enum.Font.SourceSansBold
+      ToggleBtn.Text = "Nhảy Cao: TẮT"
+      ToggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+      ToggleBtn.TextSize = 14
+
+      local jumpPowerValue = 50
+      local isEnabled = false
+
+      TextBox.FocusLost:Connect(function()
+          local num = tonumber(TextBox.Text)
+          if num then
+              jumpPowerValue = num
+          else
+              TextBox.Text = tostring(jumpPowerValue)
+          end
+      end)
+
+      ToggleBtn.MouseButton1Click:Connect(function()
+          isEnabled = not isEnabled
+          if isEnabled then
+              ToggleBtn.BackgroundColor3 = Color3.fromRGB(50, 180, 50)
+              ToggleBtn.Text = "Nhảy Cao: BẬT"
+          else
+              ToggleBtn.BackgroundColor3 = Color3.fromRGB(180, 50, 50)
+              ToggleBtn.Text = "Nhảy Cao: TẮT"
+          end
+      end)
+
+      game:GetService("RunService").Heartbeat:Connect(function()
+          local p = game.Players.LocalPlayer
+          if p.Character and p.Character:FindFirstChild("Humanoid") then
+              local hum = p.Character.Humanoid
+              hum.UseJumpPower = true
+              if isEnabled then
+                  hum.JumpPower = jumpPowerValue
+              else
+                  hum.JumpPower = 50
+              end
+          end
+      end)
+   end,
+})
+
+-- Nút 8: thoát hoặc qua server
+Tab:CreateButton({
+   Name = "thoát hoặc qua server",
+   Callback = function()
+      local CoreGui = game:GetService("CoreGui")
+      local Players = game:GetService("Players")
+      local TeleportService = game:GetService("TeleportService")
+      local player = Players.LocalPlayer
+
+      if CoreGui:FindFirstChild("DeltaMenuScript") then
+          CoreGui:FindFirstChild("DeltaMenuScript"):Destroy()
+      end
+
+      local ScreenGui = Instance.new("ScreenGui")
+      ScreenGui.Name = "DeltaMenuScript"
+      ScreenGui.Parent = CoreGui
+
+      local MainFrame = Instance.new("Frame")
+      MainFrame.Name = "MainFrame"
+      MainFrame.Size = UDim2.new(0, 220, 0, 140)
+      MainFrame.Position = UDim2.new(0.5, -110, 0.4, -70)
+      MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+      MainFrame.BorderSizePixel = 0
+      MainFrame.Active = true
+      MainFrame.Draggable = true
+      MainFrame.Parent = ScreenGui
+
+      local UICornerMain = Instance.new("UICorner")
+      UICornerMain.CornerRadius = UDim.new(0, 10)
+      UICornerMain.Parent = MainFrame
+
+      local Title = Instance.new("TextLabel")
+      Title.Size = UDim2.new(1, 0, 0, 30)
+      Title.BackgroundTransparency = 1
+      Title.Text = "Delta Menu Hub"
+      Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+      Title.TextSize = 15
+      Title.Font = Enum.Font.SourceSansBold
+      Title.Parent = MainFrame
+
+      local BtnServer = Instance.new("TextButton")
+      BtnServer.Size = UDim2.new(0.85, 0, 0, 35)
+      BtnServer.Position = UDim2.new(0.075, 0, 0.3, 0)
+      BtnServer.BackgroundColor3 = Color3.fromRGB(0, 162, 255)
+      BtnServer.Text = "Vào Server ít người"
+      BtnServer.TextColor3 = Color3.fromRGB(255, 255, 255)
+      BtnServer.TextSize = 14
+      BtnServer.Font = Enum.Font.SourceSansBold
+      BtnServer.Parent = MainFrame
+
+      local CornerBtn1 = Instance.new("UICorner")
+      CornerBtn1.CornerRadius = UDim.new(0, 6)
+      CornerBtn1.Parent = BtnServer
+
+      local BtnRejoin = Instance.new("TextButton")
+      BtnRejoin.Size = UDim2.new(0.85, 0, 0, 35)
+      BtnRejoin.Position = UDim2.new(0.075, 0, 0.62, 0)
+      BtnRejoin.BackgroundColor3 = Color3.fromRGB(255, 75, 75)
+      BtnRejoin.Text = "Thoát ra vô lại (Rejoin)"
+      BtnRejoin.TextColor3 = Color3.fromRGB(255, 255, 255)
+      BtnRejoin.TextSize = 14
+      BtnRejoin.Font = Enum.Font.SourceSansBold
+      BtnRejoin.Parent = MainFrame
+
+      local CornerBtn2 = Instance.new("UICorner")
+      CornerBtn2.CornerRadius = UDim.new(0, 6)
+      CornerBtn2.Parent = BtnRejoin
+
+      BtnServer.MouseButton1Click:Connect(function()
+          BtnServer.Text = "Đang tìm server..."
+          pcall(function()
+              local Http = game:GetService("HttpService")
+              local TPS = game:GetService("TeleportService")
+              local PlaceId = game.PlaceId
+              
+              local servers = {}
+              local cursor = ""
+              
+              repeat
+                  local url = "https://games.roblox.com/v1/games/"..PlaceId.."/servers/Public?sortOrder=Asc&limit=100"
+                  if cursor ~= "" then
+                      url = url .. "&cursor=" .. cursor
+                  end
+                  local success, res = pcall(function()
+                      return game:HttpGet(url)
+                  end)
+                  if success then
+                      local data = Http:JSONDecode(res)
+                      cursor = data.nextPageCursor or ""
+                      for _, s in pairs(data.data) do
+                          if s.playing and s.playing >= 1 and s.playing <= 2 and s.id ~= game.JobId then
+                              table.insert(servers, s.id)
+                          end
+                      end
+                  end
+              until cursor == "" or #servers > 0
+
+              if #servers > 0 then
+                  TPS:TeleportToPlaceInstance(PlaceId, servers[math.random(1, #servers)], player)
+              else
+                  BtnServer.Text = "Không tìm thấy server 1-2 người!"
+                  task.wait(2)
+                  BtnServer.Text = "Vào Server ít người"
+              end
+          end)
+      end)
+
+      BtnRejoin.MouseButton1Click:Connect(function()
+          BtnRejoin.Text = "Đang Rejoin..."
+          pcall(function()
+              if #Players:GetPlayers() <= 1 then
+                  Players.LocalPlayer:Kick("\nĐang kết nối lại...")
+                  task.wait(0.5)
+                  TeleportService:Teleport(game.PlaceId, player)
+              else
+                  TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, player)
+              end
+          end)
+      end)
+   end,
+})
+
+-- Load thông báo hoàn tất giao diện
+Rayfield:LoadConfiguration()
